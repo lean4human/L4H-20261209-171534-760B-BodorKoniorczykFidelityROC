@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171534-760B-BodorKoniorczykFidelityROC",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Take any orthonormal eigenbasis $(a_0,\\ldots,a_{d-1})$ of $M$. Write $q_i=\\operatorname{Re}(a_i^\\dagger\\rho a_i)$ and $p_i=\\operatorname{Re}(a_i^\\dagger\\sigma a_i)$ for the outcome probabilities, and require the ratios $p_i/q_i$ to be nonincreasing. For $0\\le k\\le d$ let\n$$\nQ_k=\\sum_{i=0}^{k-1}q_i,\\qquad P_k=\\sum_{i=0}^{k-1}p_i,\n$$\nwith the empty sums equal to zero. These are the false-positive and true-positive rates when the first $k$ outcomes are classified as positive.\n\nFor every such pair of states, every ordered eigenbasis and every $k$, does $(Q_k,P_k)$ lie on the optimal receiver operating characteristic (ROC) curve? Equivalently, must every binary measurement effect $0\\le F\\le I$ in the positive semidefinite order satisfy\n$$\n\\operatorname{Re}\\operatorname{tr}(F\\rho)=Q_k\n\\quad\\Longrightarrow\\quad\n\\operatorname{Re}\\operatorname{tr}(F\\sigma)\\le P_k?\n$$",
+          "title": "Fuchs–Caves fidelity measurement and the optimal receiver operating characteristic curve for positive-definite states",
+          "value": "The question asks whether one fidelity measurement attains the highest possible true-positive rate at the false-positive rates obtained by taking each initial segment of its outcomes in likelihood-ratio order."
+        },
+        "zh": {
+          "statement": "取 $M$ 的任意一组标准正交特征基 $(a_0,\\ldots,a_{d-1})$。记测量结果的概率为 $q_i=\\operatorname{Re}(a_i^\\dagger\\rho a_i)$ 与 $p_i=\\operatorname{Re}(a_i^\\dagger\\sigma a_i)$，要求似然比 $p_i/q_i$ 按非增次序排列。对 $0\\le k\\le d$，令\n$$\nQ_k=\\sum_{i=0}^{k-1}q_i,\\qquad P_k=\\sum_{i=0}^{k-1}p_i,\n$$\n其中空和为零。把前 $k$ 个结果判为阳性时，这两项依次是假阳性率和真阳性率。\n\n是否对每一对这样的量子态、每一组按上述次序排列的特征基及每个 $k$，点 $(Q_k,P_k)$ 都位于最优受试者工作特征（ROC）曲线上？等价地，对半正定序下的每个二元测量效应 $0\\le F\\le I$，是否都有\n$$\n\\operatorname{Re}\\operatorname{tr}(F\\rho)=Q_k\n\\quad\\Longrightarrow\\quad\n\\operatorname{Re}\\operatorname{tr}(F\\sigma)\\le P_k?\n$$",
+          "title": "正定态的 Fuchs–Caves 保真度测量与最优受试者工作特征曲线",
+          "value": "此题考察同一次保真度测量按似然比排序后，对每个初始段所得的假阳性率，真阳性率能否达到该假阳性率下的最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Bodor",
+          "M. Koniorczyk"
+        ],
+        "locator": "arXiv:1603.06801v1, §3.5, printed and PDF p. 15, proof of Proposition 2, immediately after Eq. (44). “It is an interesting open question whether these points are actually on the optimal ROC curve.”",
+        "path": "README.md",
+        "prior_credit": "Bodor and Koniorczyk posed the ROC-vertex question in arXiv:1603.06801v1. TrureTuring refutes universal optimality with a three-dimensional positive-definite pair in D5.S3.Quantum.Measurement.FidelityMeasurementROCRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "59a3a042d48c481c8cc43c599923b97b90c959e7",
+        "sha256": "d2699fb70b2fc7d405d59ed59be23e09987f4258767e4b610437607236042204"
+      },
+      "state": "preparing",
+      "target_digest": "43d6d42663bc2364243b88bbedbcfb35d098afacd6e623943f6b0255d3a7d92c"
+    }
+  }
 }
