@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a natural number. Let $\\rho$ and $\\sigma$ be positive-definite complex $d\\times d$ density matrices of trace $1$, representing the negative and positive states respectively.",
+      "id": "density-states",
+      "lean_fragment": "  ∀ (d : ℕ) (ρ σ : Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosDef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM=(\\sqrt{\\rho})^{-1}\\sqrt{\\sqrt{\\rho}\\,\\sigma\\sqrt{\\rho}}\\,(\\sqrt{\\rho})^{-1}.\n$$",
+      "id": "fidelity-observable",
+      "lean_fragment": "noncomputable def BodorKoniorczykFidelityROC.fidelityObservable {d : ℕ}\n    (ρ σ : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  (CFC.sqrt ρ)⁻¹ * CFC.sqrt (CFC.sqrt ρ * σ * CFC.sqrt ρ) * (CFC.sqrt ρ)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any orthonormal eigenbasis $(a_0,\\ldots,a_{d-1})$ of $M$.",
+      "id": "orthonormal-eigenbasis",
+      "lean_fragment": "  (∀ i, ∑ j, star (a i j) * a i j = 1) ∧\n  (∀ i j, i ≠ j → ∑ k, star (a i k) * a j k = 0) ∧\n  (∀ i, ∃ r : ℝ, BodorKoniorczykFidelityROC.fidelityObservable ρ σ *ᵥ a i = (r : ℂ) • a i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $q_i=\\operatorname{Re}(a_i^\\dagger\\rho a_i)$ and $p_i=\\operatorname{Re}(a_i^\\dagger\\sigma a_i)$ for the outcome probabilities, and require the ratios $p_i/q_i$ to be nonincreasing.",
+      "id": "outcomes-and-likelihood-order",
+      "lean_fragment": "  (∀ i j, i ≤ j →\n    BodorKoniorczykFidelityROC.readout σ (a i) * BodorKoniorczykFidelityROC.readout ρ (a j) ≥\n      BodorKoniorczykFidelityROC.readout σ (a j) * BodorKoniorczykFidelityROC.readout ρ (a i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $0\\le k\\le d$ let\n$$\nQ_k=\\sum_{i=0}^{k-1}q_i,\\qquad P_k=\\sum_{i=0}^{k-1}p_i,\n$$\nwith the empty sums equal to zero. These are the false-positive and true-positive rates when the first $k$ outcomes are classified as positive.",
+      "id": "cumulative-coordinates",
+      "lean_fragment": "noncomputable def BodorKoniorczykFidelityROC.cumulative {d : ℕ} (a : Fin d → Fin d → ℂ)\n    (m : Matrix (Fin d) (Fin d) ℂ) (k : Fin (d + 1)) : ℝ :=\n  Finset.sum (Finset.univ.filter (fun i : Fin d => i.val < k.val))\n    (fun i => BodorKoniorczykFidelityROC.readout m (a i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such pair of states, every ordered eigenbasis and every $k$, does $(Q_k,P_k)$ lie on the optimal receiver operating characteristic (ROC) curve?",
+      "id": "universal-optimality-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ σ : Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosDef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 →\n    ∀ a : Fin d → Fin d → ℂ,\n      BodorKoniorczykFidelityROC.isOrderedFidelityEigenbasis ρ σ a →\n      ∀ k : Fin (d + 1),\n        BodorKoniorczykFidelityROC.onOptimalROC ρ σ\n          (BodorKoniorczykFidelityROC.cumulative a ρ k)\n          (BodorKoniorczykFidelityROC.cumulative a σ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, must every binary measurement effect $0\\le F\\le I$ in the positive semidefinite order satisfy\n$$\n\\operatorname{Re}\\operatorname{tr}(F\\rho)=Q_k\n\\quad\\Longrightarrow\\quad\n\\operatorname{Re}\\operatorname{tr}(F\\sigma)\\le P_k?\n$$",
+      "id": "binary-effect-bound",
+      "lean_fragment": "def BodorKoniorczykFidelityROC.onOptimalROC {d : ℕ} (ρ σ : Matrix (Fin d) (Fin d) ℂ)\n    (x y : ℝ) : Prop :=\n  ∀ f, f ∈ Set.Icc 0 1 → (f * ρ).trace.re = x → (f * σ).trace.re ≤ y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-59a3a042d48c481c8cc43c599923b97b90c959e7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target specifies the positive-definite complex state domain, the ordered eigenbasis and its prefix effects, and the exact upper-bound comparison at each fixed false-positive coordinate.",
+      "credit": "Bodor and Koniorczyk posed the vertex question immediately after Eq. (44) in arXiv:1603.06801v1, p. 15. TrureTuring later supplied a three-dimensional formal refutation of the universal positive-definite claim.",
+      "motivation": "A projective measurement attaining the square-root fidelity gives both outcome distributions for one state pair. The question asks whether its likelihood-ordered prefixes also reach the upper ROC boundary.",
+      "statement": "Take any orthonormal eigenbasis $(a_0,\\ldots,a_{d-1})$ of $M$. Write $q_i=\\operatorname{Re}(a_i^\\dagger\\rho a_i)$ and $p_i=\\operatorname{Re}(a_i^\\dagger\\sigma a_i)$ for the outcome probabilities, and require the ratios $p_i/q_i$ to be nonincreasing. For $0\\le k\\le d$ let\n$$\nQ_k=\\sum_{i=0}^{k-1}q_i,\\qquad P_k=\\sum_{i=0}^{k-1}p_i,\n$$\nwith the empty sums equal to zero. These are the false-positive and true-positive rates when the first $k$ outcomes are classified as positive.\n\nFor every such pair of states, every ordered eigenbasis and every $k$, does $(Q_k,P_k)$ lie on the optimal receiver operating characteristic (ROC) curve? Equivalently, must every binary measurement effect $0\\le F\\le I$ in the positive semidefinite order satisfy\n$$\n\\operatorname{Re}\\operatorname{tr}(F\\rho)=Q_k\n\\quad\\Longrightarrow\\quad\n\\operatorname{Re}\\operatorname{tr}(F\\sigma)\\le P_k?\n$$",
+      "title": "Fuchs–Caves fidelity measurement and the optimal receiver operating characteristic curve for positive-definite states"
+    },
+    "zh": {
+      "contribution": "冻结命题明确量化有限维复正定态、有序标准正交特征基及所有初始段，并在与各累积点相同的假阳性率下比较所有二元效应的真阳性率。",
+      "credit": "Bodor 与 Koniorczyk 在 arXiv:1603.06801v1 第 15 页式 (44) 之后提出该问题。TrureTuring 后来用三维反例形式化否证了正定态范围内的全称命题。",
+      "motivation": "实现平方根保真度的投影测量给出两态的测量结果分布。原题询问，按似然比排序后取每个初始段，所得到的点是否也达到最优 ROC 上边界。",
+      "statement": "取 $M$ 的任意一组标准正交特征基 $(a_0,\\ldots,a_{d-1})$。记测量结果的概率为 $q_i=\\operatorname{Re}(a_i^\\dagger\\rho a_i)$ 与 $p_i=\\operatorname{Re}(a_i^\\dagger\\sigma a_i)$，要求似然比 $p_i/q_i$ 按非增次序排列。对 $0\\le k\\le d$，令\n$$\nQ_k=\\sum_{i=0}^{k-1}q_i,\\qquad P_k=\\sum_{i=0}^{k-1}p_i,\n$$\n其中空和为零。把前 $k$ 个结果判为阳性时，这两项依次是假阳性率和真阳性率。\n\n是否对每一对这样的量子态、每一组按上述次序排列的特征基及每个 $k$，点 $(Q_k,P_k)$ 都位于最优受试者工作特征（ROC）曲线上？等价地，对半正定序下的每个二元测量效应 $0\\le F\\le I$，是否都有\n$$\n\\operatorname{Re}\\operatorname{tr}(F\\rho)=Q_k\n\\quad\\Longrightarrow\\quad\n\\operatorname{Re}\\operatorname{tr}(F\\sigma)\\le P_k?\n$$",
+      "title": "正定态的 Fuchs–Caves 保真度测量与最优受试者工作特征曲线"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171534-760B-BodorKoniorczykFidelityROC",
+  "review_scope": {
+    "boundary_cases": "Both trivial thresholds are included and give (0, 0) and (1, 1). Trace-one excludes d = 0. The ordering allows ties, and positive definiteness ensures each ratio is defined.",
+    "correspondence": {
+      "conclusion": "Each feasible prefix point is on the upper boundary exactly when every binary effect at the same false-positive rate has true-positive rate at most that point’s true-positive rate.",
+      "correspondence": "The target uses Fin d for outcomes and coordinates, Fin (d + 1) for thresholds, the CFC square-root formula for M, and Set.Icc 0 1 for binary effects in matrix order.",
+      "definitions": "Equation (44) determines the positive-square-root observable. Sections 2.1 and 2.2 supply likelihood ordering and cumulative distributions. Equation (39) supplies the pair of trace rates.",
+      "hypotheses": "The frozen question concerns finite-dimensional positive-definite complex states of unit trace, measured in an orthonormal eigenbasis arranged in nonincreasing likelihood-ratio order.",
+      "reviewer": "site-review-8dF15wGxZGhvcBl9qKHPXS8y2eNIXvSJb8YlKdnnv2I",
+      "scope": "This is the universal positive-definite case recorded in TrureTuring issue 24220. A counterexample in this full-support domain settles the universal assertion in the paper.",
+      "source_statement": "The question immediately after Eq. (44) on p. 15 asks whether the fidelity measurement’s d + 1 feasible points all lie on the optimal ROC curve."
+    },
+    "dependencies": "The frozen target imports Mathlib. The source connections are Sections 2.1–2.2, Eq. (39), Section 3.4, Eq. (44), and the statement and POVM discussion in Section 3.5.",
+    "domains": "State matrices and effects have complex entries and finite dimension. The readouts and trace coordinates are real. The dimension and thresholds use natural-number indices.",
+    "nonvacuity": "Normalized identities furnish admissible states in every positive dimension. Spectral bases can be permuted into likelihood order. Each cumulative point is realized by its prefix projector.",
+    "preparer": "site-publication-59a3a042d48c481c8cc43c599923b97b90c959e7",
+    "reviewer": "site-review-8dF15wGxZGhvcBl9qKHPXS8y2eNIXvSJb8YlKdnnv2I",
+    "source_sha256": "d2699fb70b2fc7d405d59ed59be23e09987f4258767e4b610437607236042204",
+    "target_digest": "43d6d42663bc2364243b88bbedbcfb35d098afacd6e623943f6b0255d3a7d92c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Bodor",
+      "M. Koniorczyk"
+    ],
+    "locator": "arXiv:1603.06801v1, §3.5, printed and PDF p. 15, proof of Proposition 2, immediately after Eq. (44). “It is an interesting open question whether these points are actually on the optimal ROC curve.”",
+    "path": "README.md",
+    "prior_credit": "Bodor and Koniorczyk posed the ROC-vertex question in arXiv:1603.06801v1. TrureTuring refutes universal optimality with a three-dimensional positive-definite pair in D5.S3.Quantum.Measurement.FidelityMeasurementROCRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "59a3a042d48c481c8cc43c599923b97b90c959e7",
+    "sha256": "d2699fb70b2fc7d405d59ed59be23e09987f4258767e4b610437607236042204"
+  },
+  "source_digest": "d2699fb70b2fc7d405d59ed59be23e09987f4258767e4b610437607236042204",
+  "sources": {
+    "README.md": {
+      "sha256": "d2699fb70b2fc7d405d59ed59be23e09987f4258767e4b610437607236042204"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- Probability of one rank-one projective measurement outcome. -/\nnoncomputable def BodorKoniorczykFidelityROC.readout {X : Type*} [Fintype X]\n    (Q : Matrix X X ℂ) (v : X → ℂ) : ℝ :=\n  (star v ⬝ᵥ (Q *ᵥ v)).re\n\n/-- The optimal ROC boundary at a fixed false-positive coordinate. -/\ndef BodorKoniorczykFidelityROC.onOptimalROC {d : ℕ} (ρ σ : Matrix (Fin d) (Fin d) ℂ)\n    (x y : ℝ) : Prop :=\n  ∀ f, f ∈ Set.Icc 0 1 → (f * ρ).trace.re = x → (f * σ).trace.re ≤ y\n\n/-- The Fuchs–Caves fidelity observable from Eq. (44). -/\nnoncomputable def BodorKoniorczykFidelityROC.fidelityObservable {d : ℕ}\n    (ρ σ : Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  (CFC.sqrt ρ)⁻¹ * CFC.sqrt (CFC.sqrt ρ * σ * CFC.sqrt ρ) * (CFC.sqrt ρ)⁻¹\n\n/-- The cumulative probability of the first k measurement outcomes. -/\nnoncomputable def BodorKoniorczykFidelityROC.cumulative {d : ℕ} (a : Fin d → Fin d → ℂ)\n    (m : Matrix (Fin d) (Fin d) ℂ) (k : Fin (d + 1)) : ℝ :=\n  Finset.sum (Finset.univ.filter (fun i : Fin d => i.val < k.val))\n    (fun i => BodorKoniorczykFidelityROC.readout m (a i))\n\n/-- An orthonormal fidelity eigenbasis in nonincreasing likelihood-ratio order. -/\ndef BodorKoniorczykFidelityROC.isOrderedFidelityEigenbasis {d : ℕ}\n    (ρ σ : Matrix (Fin d) (Fin d) ℂ) (a : Fin d → Fin d → ℂ) : Prop :=\n  (∀ i, ∑ j, star (a i j) * a i j = 1) ∧\n  (∀ i j, i ≠ j → ∑ k, star (a i k) * a j k = 0) ∧\n  (∀ i, ∃ r : ℝ, BodorKoniorczykFidelityROC.fidelityObservable ρ σ *ᵥ a i = (r : ℂ) • a i) ∧\n  (∀ i j, i ≤ j →\n    BodorKoniorczykFidelityROC.readout σ (a i) * BodorKoniorczykFidelityROC.readout ρ (a j) ≥\n      BodorKoniorczykFidelityROC.readout σ (a j) * BodorKoniorczykFidelityROC.readout ρ (a i))\n\n/-- Bodor and Koniorczyk's optimality question for positive-definite states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (ρ σ : Matrix (Fin d) (Fin d) ℂ),\n    ρ.PosDef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 →\n    ∀ a : Fin d → Fin d → ℂ,\n      BodorKoniorczykFidelityROC.isOrderedFidelityEigenbasis ρ σ a →\n      ∀ k : Fin (d + 1),\n        BodorKoniorczykFidelityROC.onOptimalROC ρ σ\n          (BodorKoniorczykFidelityROC.cumulative a ρ k)\n          (BodorKoniorczykFidelityROC.cumulative a σ k)\n",
+    "state": "preparing",
+    "target_digest": "43d6d42663bc2364243b88bbedbcfb35d098afacd6e623943f6b0255d3a7d92c"
+  },
+  "target_id": "proposition"
+}
