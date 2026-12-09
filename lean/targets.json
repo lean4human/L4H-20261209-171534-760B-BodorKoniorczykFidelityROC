@@ -24,6 +24,30 @@
           "value": "此题考察同一次保真度测量按似然比排序后，对每个初始段所得的假阳性率，真阳性率能否达到该假阳性率下的最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Both trivial thresholds are included and give (0, 0) and (1, 1). Trace-one excludes d = 0. The ordering allows ties, and positive definiteness ensures each ratio is defined.",
+        "correspondence": {
+          "conclusion": "Each feasible prefix point is on the upper boundary exactly when every binary effect at the same false-positive rate has true-positive rate at most that point’s true-positive rate.",
+          "correspondence": "The target uses Fin d for outcomes and coordinates, Fin (d + 1) for thresholds, the CFC square-root formula for M, and Set.Icc 0 1 for binary effects in matrix order.",
+          "definitions": "Equation (44) determines the positive-square-root observable. Sections 2.1 and 2.2 supply likelihood ordering and cumulative distributions. Equation (39) supplies the pair of trace rates.",
+          "hypotheses": "The frozen question concerns finite-dimensional positive-definite complex states of unit trace, measured in an orthonormal eigenbasis arranged in nonincreasing likelihood-ratio order.",
+          "reviewer": "site-review-8dF15wGxZGhvcBl9qKHPXS8y2eNIXvSJb8YlKdnnv2I",
+          "scope": "This is the universal positive-definite case recorded in TrureTuring issue 24220. A counterexample in this full-support domain settles the universal assertion in the paper.",
+          "source_statement": "The question immediately after Eq. (44) on p. 15 asks whether the fidelity measurement’s d + 1 feasible points all lie on the optimal ROC curve."
+        },
+        "dependencies": "The frozen target imports Mathlib. The source connections are Sections 2.1–2.2, Eq. (39), Section 3.4, Eq. (44), and the statement and POVM discussion in Section 3.5.",
+        "domains": "State matrices and effects have complex entries and finite dimension. The readouts and trace coordinates are real. The dimension and thresholds use natural-number indices.",
+        "evidence": {
+          "audit_sha256": "cf11521c8bdefd329555e3011bad84a47f2c769fc25e2dcb8cdb421104c1cdec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "064da7a41ed47b6685417b6afc7e59259acda50549ed8da1ee49cbf9c223eb45"
+        },
+        "nonvacuity": "Normalized identities furnish admissible states in every positive dimension. Spectral bases can be permuted into likelihood order. Each cumulative point is realized by its prefix projector.",
+        "preparer": "site-publication-59a3a042d48c481c8cc43c599923b97b90c959e7",
+        "reviewer": "site-review-8dF15wGxZGhvcBl9qKHPXS8y2eNIXvSJb8YlKdnnv2I",
+        "source_sha256": "d2699fb70b2fc7d405d59ed59be23e09987f4258767e4b610437607236042204",
+        "target_digest": "43d6d42663bc2364243b88bbedbcfb35d098afacd6e623943f6b0255d3a7d92c"
+      },
       "source": {
         "authors": [
           "A. Bodor",
@@ -35,7 +59,7 @@
         "revision": "59a3a042d48c481c8cc43c599923b97b90c959e7",
         "sha256": "d2699fb70b2fc7d405d59ed59be23e09987f4258767e4b610437607236042204"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "43d6d42663bc2364243b88bbedbcfb35d098afacd6e623943f6b0255d3a7d92c"
     }
   }

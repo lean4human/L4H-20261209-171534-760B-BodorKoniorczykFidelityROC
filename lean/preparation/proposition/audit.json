@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unique empty matrix has trace zero, so the premises at d = 0 cannot hold. In dimension one each trace-one state is the identity.",
+      "clause": "density-states",
+      "conclusion": "These four premises govern the optimality claim for every ordered basis and cumulative threshold of the given pair.",
+      "definitions": "The negative state is rho and the positive state is sigma. Each density matrix is normalized to unit trace.",
+      "dependencies": "Mathlib supplies finite complex matrices, matrix positive definiteness, and trace on the Fin d index type.",
+      "hypotheses": "Separate implications impose positive definiteness and trace one on each of the two matrices.",
+      "nonvacuity": "For every positive finite dimension, dividing the identity matrix by that dimension gives a positive-definite trace-one state.",
+      "quantifiers": "The first binders range over every natural dimension and both complex matrices on Fin d.",
+      "scope_and_credit": "The paper describes the joint support. The frozen question uses the full-support finite-dimensional positive-definite case fixed in TrureTuring issue 24220.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The state premises exclude a zero eigenvalue of rho. The formula therefore uses an ordinary inverse throughout the stated scope.",
+      "clause": "fidelity-observable",
+      "conclusion": "The resulting Hermitian observable is the matrix whose eigenbasis is used to obtain the cumulative ROC points.",
+      "definitions": "The two factors outside the middle square root are both the inverse positive square root of rho. The middle argument is the product of the positive square root of rho, sigma, and the positive square root of rho.",
+      "dependencies": "Mathlib CFC.sqrt supplies the positive matrix square roots in this order, and matrix inversion supplies the two outer factors.",
+      "hypotheses": "Positive definiteness of rho makes its positive square root invertible. Positive definiteness of sigma and the invertible congruence make the middle argument positive definite.",
+      "nonvacuity": "For rho and sigma equal to the same normalized identity, the formula is defined and yields the identity observable.",
+      "quantifiers": "The observable is determined for each state pair by a single matrix expression that uses the given order of the two states.",
+      "scope_and_credit": "The formula follows Bodor and Koniorczyk, arXiv v1 Eq. (44), which cites Ref. [5], Eq. (13.54), for the fidelity measurement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate permits repeated eigenvalues and arbitrary orthonormal choices in the corresponding eigenspaces subject to the likelihood ordering.",
+      "clause": "orthonormal-eigenbasis",
+      "conclusion": "The measured outcomes come from the rank-one projectors of a complete orthonormal eigenbasis of the observable.",
+      "definitions": "The first two conjuncts give unit norms and pairwise Hermitian orthogonality. With d vectors in dimension d they give a basis. The third conjunct gives the fidelity-observable eigenvector equation.",
+      "dependencies": "Mathlib supplies the complex conjugation, finite sums, matrix-vector multiplication, and scalar multiplication in the three conjuncts.",
+      "hypotheses": "The basis predicate is applied to the observable of the positive-definite state pair and is combined with the separate likelihood-order premise.",
+      "nonvacuity": "The finite-dimensional Hermitian fidelity observable admits an orthonormal eigenbasis. Permuting it into likelihood order preserves the first three conjuncts.",
+      "quantifiers": "The goal takes every candidate family of d vectors. The predicate checks every vector and every distinct pair, and assigns a real eigenvalue to each vector.",
+      "scope_and_credit": "The use of an eigenbasis implements the projective measurement preceding the question in the proof of Bodor and Koniorczyk Proposition 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal ratios, including the comparison of an outcome with itself, satisfy the weak inequality. The premise on rho excludes zero denominators.",
+      "clause": "outcomes-and-likelihood-order",
+      "conclusion": "For i less than or equal to j, p sub i times q sub j is at least p sub j times q sub i, exactly the stated nonincreasing ratio order.",
+      "definitions": "The readout at Target lines 7–9 is the real part of the Hermitian quadratic form. The readout uses rho for q sub i and sigma for p sub i.",
+      "dependencies": "The proof obligation uses the readout at Target lines 7–9. The link to Eq. (39) takes the effect to be the orthogonal projector onto the outcome vector.",
+      "hypotheses": "Each eigenvector has norm one and rho is positive definite. Every q sub i is strictly positive, permitting cross multiplication.",
+      "nonvacuity": "The finitely many real likelihood ratios can always be put in nonincreasing order by permuting the basis vectors.",
+      "quantifiers": "All outcome pairs with i less than or equal to j are compared, so the entire ordered list satisfies the condition.",
+      "scope_and_credit": "Section 2.1 ends with descending likelihood order, and Section 2.2 explicitly permits interchanging equal-ratio outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the sum and effect are zero. At k = d the basis is complete, so the effect is the identity and both trace-one probabilities are one.",
+      "clause": "cumulative-coordinates",
+      "conclusion": "The prefix projector attains false-positive coordinate Q sub k and true-positive coordinate P sub k.",
+      "definitions": "Cumulative sums add the first k outcome readouts. The target feeds rho into the first coordinate and sigma into the second.",
+      "dependencies": "Finset.sum adds the readouts over precisely the filtered prefix. Equation (39) gives the same coordinates by linearity of trace.",
+      "hypotheses": "The outcomes are ordered and orthonormal, so summing their rank-one projectors over a prefix gives a feasible effect.",
+      "nonvacuity": "At each threshold the prefix effect attains the very ROC point compared against alternative effects at that false-positive rate.",
+      "quantifiers": "The threshold k ranges over Fin (d + 1), with outcome indices ranging over Fin d and filtered by i.val < k.val.",
+      "scope_and_credit": "The cumulative-distribution prose of Sections 2.1–2.2 fixes the intended varying outcome index. Eqs. (15) and (16) print the upper index as the summand subscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included, and every interior threshold belongs to the same universal claim. Basis choices within an eigenspace remain quantified.",
+      "clause": "universal-optimality-question",
+      "conclusion": "The frozen proposition asserts that every cumulative point is optimal at its own false-positive coordinate. The proof submission can give the negation of that proposition.",
+      "definitions": "The goal couples the ordered fidelity measurement and its cumulative points to the upper ROC boundary predicate at each of those points.",
+      "dependencies": "The proposition applies the ordered basis, cumulative, and optimal ROC definitions from the same frozen Target.lean file.",
+      "hypotheses": "Both states have positive definiteness and unit trace. Each basis is tested for orthonormality, the eigenvector equation, and nonincreasing likelihood order.",
+      "nonvacuity": "Positive-definite trace-one pairs and ordered spectral bases exist for positive finite dimensions. The prefix effects provide feasible comparison coordinates.",
+      "quantifiers": "The goal quantifies all dimensions, all admissible state pairs, all their likelihood-ordered orthonormal eigenbases, and all prefix thresholds.",
+      "scope_and_credit": "Bodor and Koniorczyk explicitly pose the vertex question after Eq. (44). The archived positive-definite universal reading is fixed in issue 24220, with the later formal refutation credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes zero, identity, and effects of nontrivial rank. In the positive-definite setting, false-positive coordinates zero and one force F to be zero and identity respectively.",
+      "clause": "binary-effect-bound",
+      "conclusion": "The inequality bounds the competing true-positive rate above by P sub k. The feasible prefix projector attains P sub k at this coordinate.",
+      "definitions": "Each such F gives the binary POVM with effects F and I minus F. Its first and second coordinates are the real trace products with rho and sigma respectively.",
+      "dependencies": "MatrixOrder gives Set.Icc 0 1 its positive semidefinite meaning. For Hermitian factors the trace product is real by conjugation and trace cyclicity.",
+      "hypotheses": "The first premise bounds F in the positive semidefinite order. The second premise fixes its false-positive coordinate by equality to Q sub k.",
+      "nonvacuity": "For every cumulative threshold the sum of the prefix projectors is one of the effects with the required false-positive coordinate.",
+      "quantifiers": "At each cumulative point the predicate compares every complex matrix effect in the closed order interval from zero to the identity.",
+      "scope_and_credit": "Equation (39) gives the two rates. Section 3.4 defines the upper edge of the feasible domain, and the Proposition 3 proof describes that domain using POVMs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "064da7a41ed47b6685417b6afc7e59259acda50549ed8da1ee49cbf9c223eb45",
+  "repository": "lean4human/L4H-20261209-171534-760B-BodorKoniorczykFidelityROC",
+  "reviewer_operation": "site-review-8dF15wGxZGhvcBl9qKHPXS8y2eNIXvSJb8YlKdnnv2I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement includes the state domain, Eq. (44), the projective readouts and ordering, both cumulative coordinates and endpoints, and the universal comparison at the same false-positive rate. The prefix projector attains each cumulative point, making the comparison equivalent to upper-boundary membership. The sentence on p. 16 about fixed-rank regions under unital maps is a separate conjecture. The target registers the question after Eq. (44) as posed in the 2016 preprint, with the later full-support refutation credited separately.",
+  "source_digest": "d2699fb70b2fc7d405d59ed59be23e09987f4258767e4b610437607236042204",
+  "target_id": "proposition"
+}
